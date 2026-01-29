@@ -14,11 +14,9 @@ import com.owncloud.android.ui.activity.DrawerActivity
 import com.owncloud.android.ui.activity.FileDisplayActivity
 
 fun DrawerActivity.navigateToAllFiles() {
-    DrawerActivity.menuItemId = R.id.nav_all_files
-    setNavigationViewItemChecked()
-
     MainApp.showOnlyFilesOnDevice(false)
     MainApp.showOnlyPersonalFiles(false)
+    highlightNavigationViewItem(R.id.nav_all_files)
 
     Intent(applicationContext, FileDisplayActivity::class.java).apply {
         addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
